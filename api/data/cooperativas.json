@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cooperativa Quebrada Viva",
+    "descripcion": "Productores andinos de miel, quinua y conservas artesanales.",
+    "creado_en": "2026-11-01T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Cooperativa Puna Textil",
+    "descripcion": "Tejidos artesanales en telar y alimentos regionales de altura.",
+    "creado_en": "2026-11-05T12:00:00.000Z"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "comprador_id": 4,
+    "cooperativa_id": 1,
+    "estado": "recibido",
+    "total": 2500,
+    "creado_en": "2026-12-01T18:00:00.000Z",
+    "actualizado_en": "2026-12-01T18:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "comprador_id": 4,
+    "cooperativa_id": 1,
+    "estado": "preparado",
+    "total": 59.97,
+    "creado_en": "2026-12-02T15:00:00.000Z",
+    "actualizado_en": "2026-12-02T16:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "comprador_id": 5,
+    "cooperativa_id": 2,
+    "estado": "entregado",
+    "total": 18500,
+    "creado_en": "2026-12-03T11:00:00.000Z",
+    "actualizado_en": "2026-12-03T17:00:00.000Z"
+  }
+]

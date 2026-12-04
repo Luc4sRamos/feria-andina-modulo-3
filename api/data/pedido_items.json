@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "pedido_id": 1,
+    "producto_id": 10,
+    "cantidad": 2,
+    "precio_unitario": 1250,
+    "subtotal": 2500
+  },
+  {
+    "id": 2,
+    "pedido_id": 2,
+    "producto_id": 11,
+    "cantidad": 3,
+    "precio_unitario": 19.99,
+    "subtotal": 59.97
+  },
+  {
+    "id": 3,
+    "pedido_id": 3,
+    "producto_id": 20,
+    "cantidad": 1,
+    "precio_unitario": 18500,
+    "subtotal": 18500
+  }
+]

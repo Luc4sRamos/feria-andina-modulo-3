@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Lucía Mendoza",
+    "email": "lucia@quebradaviva.org",
+    "password_hash": "$2b$10$dummyhashcooperativa1",
+    "rol": "cooperativa",
+    "cooperativa_id": 1,
+    "creado_en": "2026-11-02T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "nombre": "Mateo Quispe",
+    "email": "mateo@punatextil.org",
+    "password_hash": "$2b$10$dummyhashcooperativa2",
+    "rol": "cooperativa",
+    "cooperativa_id": 2,
+    "creado_en": "2026-11-06T09:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "nombre": "Sofía Mamani",
+    "email": "sofia@comprador.com",
+    "password_hash": "$2b$10$dummyhashcomprador4",
+    "rol": "comprador",
+    "cooperativa_id": null,
+    "creado_en": "2026-11-10T14:30:00.000Z"
+  },
+  {
+    "id": 5,
+    "nombre": "Diego Aramayo",
+    "email": "diego@comprador.com",
+    "password_hash": "$2b$10$dummyhashcomprador5",
+    "rol": "comprador",
+    "cooperativa_id": null,
+    "creado_en": "2026-11-12T16:00:00.000Z"
+  }
+]

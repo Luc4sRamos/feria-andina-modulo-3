@@ -1,0 +1,57 @@
+[
+  {
+    "id": 10,
+    "cooperativa_id": 1,
+    "nombre": "Miel andina",
+    "descripcion": "Miel pura de flores de altura 500g",
+    "precio": 1250,
+    "stock": 20,
+    "activo": true,
+    "creado_en": "2026-11-15T10:00:00.000Z",
+    "actualizado_en": "2026-11-15T10:00:00.000Z"
+  },
+  {
+    "id": 11,
+    "cooperativa_id": 1,
+    "nombre": "Quinua real orgánica",
+    "descripcion": "Bolsa 1kg",
+    "precio": 19.99,
+    "stock": 15,
+    "activo": true,
+    "creado_en": "2026-11-15T10:05:00.000Z",
+    "actualizado_en": "2026-11-15T10:05:00.000Z"
+  },
+  {
+    "id": 12,
+    "cooperativa_id": 1,
+    "nombre": "Dulce de cayote",
+    "descripcion": "Frasco artesanal 400g",
+    "precio": 850,
+    "stock": 2,
+    "activo": true,
+    "creado_en": "2026-11-15T10:10:00.000Z",
+    "actualizado_en": "2026-11-15T10:10:00.000Z"
+  },
+  {
+    "id": 13,
+    "cooperativa_id": 1,
+    "nombre": "Charqui tradicional",
+    "descripcion": "Producto dado de baja temporalmente",
+    "precio": 2100,
+    "stock": 10,
+    "activo": false,
+    "creado_en": "2026-11-15T10:15:00.000Z",
+    "actualizado_en": "2026-11-20T12:00:00.000Z"
+  },
+  {
+    "id": 20,
+    "cooperativa_id": 2,
+    "nombre": "Poncho de llama",
+    "descripcion": "Tejido artesanal en telar",
+    "precio": 18500,
+    "stock": 5,
+    "activo": true,
+    "creado_en": "2026-11-16T11:00:00.000Z",
+    "actualizado_en": "2026-11-16T11:00:00.000Z"
+  }
+]

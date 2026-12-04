@@ -1,0 +1,71 @@
+import { ErrorDominio, } from "../tipos/pedido";
+import { actualizarEstadoPedidoEnBd, crearPedidoConStock, listarPedidosPorFiltro, obtenerPedidoDetallePorId, } from "../repositorios/pedidoRepositorio";
+/**
+ * Orquesta la confirmación de un pedido para un usuario con rol `comprador`.
+ *
+ * @param usuario Usuario autenticado que realiza la solicitud.
+ * @param datos Cuerpo validado del pedido.
+ * @returns Pedido confirmado con su detalle e importes calculados en servidor.
+ * @throws {ErrorDominio} 403 si el rol no es `comprador`, 404 si falta cooperativa/producto o 409 por stock.
+ */
+export async function confirmarPedido(usuario, datos) {
+    if (usuario.rol !== "comprador") {
+        throw new ErrorDominio(403, "Solo un comprador puede confirmar pedidos");
+    }
+    return crearPedidoConStock(usuario.id, datos.cooperativaId, datos.items);
+}
+/**
+ * Lista los pedidos visibles para el usuario autenticado según su rol,
+ * aplicando un filtro opcional por estado.
+ *
+ * @param usuario Usuario autenticado (`comprador` o `cooperativa`).
+ * @param estado Estado opcional para filtrar resultados.
+ * @returns Arreglo de pedidos pertenecientes al usuario o su cooperativa.
+ */
+export async function listarPedidos(usuario, estado) {
+    if (usuario.rol === "comprador") {
+        return listarPedidosPorFiltro({ compradorId: usuario.id, estado });
+    }
+    if (usuario.cooperativaId === null) {
+        throw new ErrorDominio(403, "No tenés permiso para ver pedidos");
+    }
+    return listarPedidosPorFiltro({ cooperativaId: usuario.cooperativaId, estado });
+}
+/**
+ * Obtiene el detalle de un pedido verificando existencia (`404`) y permiso
+ * de acceso (`403`) para evitar accesos indebidos entre usuarios o cooperativas (IDOR).
+ *
+ * @param usuario Usuario autenticado que consulta el pedido.
+ * @param pedidoId Identificador del pedido solicitado.
+ * @returns Detalle completo del pedido.
+ * @throws {ErrorDominio} 404 si el pedido no existe o 403 si no le pertenece al usuario.
+ */
+export async function obtenerPedidoPorId(usuario, pedidoId) {
+    const pedido = await obtenerPedidoDetallePorId(pedidoId);
+    if (!pedido) {
+        throw new ErrorDominio(404, "Pedido no encontrado");
+    }
+    const tienePermiso = (usuario.rol === "comprador" && pedido.compradorId === usuario.id) ||
+        (usuario.rol === "cooperativa" &&
+            usuario.cooperativaId !== null &&
+            pedido.cooperativaId === usuario.cooperativaId);
+    if (!tienePermiso) {
+        throw new ErrorDominio(403, "No tenés permiso para ver este pedido");
+    }
+    return pedido;
+}
+/**
+ * Cambia el estado de un pedido perteneciente a la cooperativa autenticada.
+ *
+ * @param usuario Usuario autenticado con rol `cooperativa`.
+ * @param pedidoId Identificador del pedido a modificar.
+ * @param nuevoEstado Nuevo estado operativo solicitado.
+ * @returns Datos actualizados del pedido.
+ * @throws {ErrorDominio} 403 si no es la cooperativa dueña, 404 si no existe o 409 por transición inválida.
+ */
+export async function cambiarEstadoPedido(usuario, pedidoId, nuevoEstado) {
+    if (usuario.rol !== "cooperativa" || usuario.cooperativaId === null) {
+        throw new ErrorDominio(403, "Solo la cooperativa del pedido puede cambiar su estado");
+    }
+    return actualizarEstadoPedidoEnBd(pedidoId, usuario.cooperativaId, nuevoEstado);
+}
