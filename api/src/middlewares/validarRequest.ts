@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import { ErrorDominio } from "../tipos/pedido";
 
 /** Claves soportadas en `res.locals` para almacenar datos validados de `params` o `query`. */
-export type ClaveValidacionLocal = "pedidoId" | "estadoFiltro";
+export type ClaveValidacionLocal = "pedidoId" | "estadoFiltro" | "filtroProductos";
 
 /**
  * Envuelve una función validadora para el `body` de Express.
